@@ -1,0 +1,5 @@
+{"wash_Threshold":0.55,"wash_Edge_Soft":0.05,"wash_Edge_Break":0.10,"wash_Curtain_Scale":4.0,"wash_Curtain_Stretch":1.8,
+ "wash_Warp":0.15,"wash_Blotch_Scale":70.0,"wash_Blotch_Amount":0.10,"grain_wash_amt":0.7,"matrix_wash_amt":0.8,
+ "grain_c0":"#828A8D","grain_c1":"#99A0A3","grain_c2":"#ABB2B4","grain_c3":"#C4CACC",
+ "matrix_c0":"#3C4245","matrix_c1":"#62686B",
+ "grain_wash_lo":"#C4CBCD","grain_wash_hi":"#D6DCDE","matrix_wash_lo":"#B2B9BC","matrix_wash_hi":"#C6CDCF"}

@@ -1,0 +1,249 @@
+{
+ "duration": 30.0,
+ "events": [
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 0.03,
+   "t_peak": 0.13,
+   "t_end": 0.3,
+   "strength": 4.8
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 2.73,
+   "t_peak": 3.1,
+   "t_end": 3.43,
+   "strength": 5.1
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 4.0,
+   "t_peak": 4.07,
+   "t_end": 4.63,
+   "strength": 6.9
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 4.0,
+   "t_peak": 4.13,
+   "t_end": 4.77,
+   "strength": 18.2
+  },
+  {
+   "type": "ui",
+   "region": "left",
+   "t": 6.8,
+   "strength": 3.3
+  },
+  {
+   "type": "ui",
+   "region": "right",
+   "t": 6.8,
+   "strength": 2.8
+  },
+  {
+   "type": "ui",
+   "region": "left",
+   "t": 8.9,
+   "strength": 3.2
+  },
+  {
+   "type": "ui",
+   "region": "right",
+   "t": 8.9,
+   "strength": 2.1
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 10.8,
+   "t_peak": 10.87,
+   "t_end": 11.57,
+   "strength": 16.8
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 10.8,
+   "t_peak": 10.87,
+   "t_end": 11.5,
+   "strength": 7.5
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 12.6,
+   "t_peak": 12.67,
+   "t_end": 12.87,
+   "strength": 5.6
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 12.6,
+   "t_peak": 12.67,
+   "t_end": 12.97,
+   "strength": 4.2
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 12.97,
+   "t_peak": 13.03,
+   "t_end": 13.4,
+   "strength": 7.5
+  },
+  {
+   "type": "flash",
+   "region": "all",
+   "t": 13.63,
+   "strength": 13.4
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 13.6,
+   "t_peak": 13.67,
+   "t_end": 14.47,
+   "strength": 9.1
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 13.6,
+   "t_peak": 13.73,
+   "t_end": 14.53,
+   "strength": 26.9
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 15.0,
+   "t_peak": 15.07,
+   "t_end": 15.6,
+   "strength": 11.3
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 15.0,
+   "t_peak": 15.07,
+   "t_end": 15.4,
+   "strength": 4.7
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 16.4,
+   "t_peak": 16.47,
+   "t_end": 17.0,
+   "strength": 5.5
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 16.4,
+   "t_peak": 16.7,
+   "t_end": 17.3,
+   "strength": 12.7
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 17.93,
+   "t_peak": 18.07,
+   "t_end": 18.5,
+   "strength": 17.4
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 19.33,
+   "t_peak": 19.43,
+   "t_end": 19.87,
+   "strength": 16.3
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 20.43,
+   "t_peak": 20.57,
+   "t_end": 21.47,
+   "strength": 20.7
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 20.5,
+   "t_peak": 20.57,
+   "t_end": 21.37,
+   "strength": 8.4
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 21.5,
+   "t_peak": 21.57,
+   "t_end": 21.77,
+   "strength": 6.5
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 23.4,
+   "t_peak": 23.47,
+   "t_end": 23.87,
+   "strength": 5.3
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 23.4,
+   "t_peak": 23.5,
+   "t_end": 23.93,
+   "strength": 14.1
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 24.0,
+   "t_peak": 24.07,
+   "t_end": 24.43,
+   "strength": 10.8
+  },
+  {
+   "type": "move",
+   "region": "left",
+   "t_start": 25.0,
+   "t_peak": 25.07,
+   "t_end": 25.7,
+   "strength": 16.2
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 25.0,
+   "t_peak": 25.07,
+   "t_end": 26.13,
+   "strength": 6.3
+  },
+  {
+   "type": "flash",
+   "region": "all",
+   "t": 25.47,
+   "strength": 9.6
+  },
+  {
+   "type": "move",
+   "region": "right",
+   "t_start": 26.23,
+   "t_peak": 26.5,
+   "t_end": 27.0,
+   "strength": 9.1
+  }
+ ]
+}

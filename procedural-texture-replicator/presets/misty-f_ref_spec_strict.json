@@ -1,0 +1,39 @@
+{
+ "product": "Ducon Misty-F - DSC00047 itself (strict)",
+ "mm_per_px": 0.632,
+ "size": 1000,
+ "down": 2,
+ "crops": [
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 2659,
+   "cy": 2759
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 2500,
+   "cy": 2600
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 2800,
+   "cy": 2950
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 4511,
+   "cy": 2750
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 4350,
+   "cy": 2600
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 4650,
+   "cy": 2950
+  }
+ ],
+ "tol_scale": 0.5
+}

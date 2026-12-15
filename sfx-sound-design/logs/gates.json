@@ -1,0 +1,27 @@
+{
+ "G001": {
+  "rule": "Place every cue on the measured motion frame, never on a marker",
+  "check": "gate G2: each motion cluster has a cue within 3 frames",
+  "lesson": "L001"
+ },
+ "G002": {
+  "rule": "One cue per 12-frame window for brick groups",
+  "check": "gate G4 and brick window check",
+  "lesson": "L002"
+ },
+ "G003": {
+  "rule": "Break ties with material and length fit; report ties",
+  "check": "pick_sfx must print ties explicitly",
+  "lesson": "L003"
+ },
+ "G004": {
+  "rule": "Check visibility at frames f..f+3 and place on the first visible frame; never drop an event on one frame check",
+  "check": "decide.py must use first_visible, not the cue frame",
+  "lesson": "L004"
+ },
+ "G005": {
+  "rule": "Gate events come from spotting clusters; each cluster needs a decision: cue, no_sound with reason, or OPEN",
+  "check": "sfx_gates.py fails on any OPEN decision in logs/decisions.json",
+  "lesson": "L005"
+ }
+}

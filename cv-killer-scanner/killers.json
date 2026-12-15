@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "updated": "2026-05-22",
+  "killers": [
+    {"id":"F-FILE-PAGES","cat":"file_format","sev":"FATAL","name":".pages file","detect":"ext==.pages","fix":"Export to PDF or DOCX"},
+    {"id":"F-FILE-IMAGE","cat":"file_format","sev":"FATAL","name":"Image-only CV (jpg/png/heic)","detect":"ext in [.jpg,.png,.heic]","fix":"Export real text PDF/DOCX"},
+    {"id":"F-FILE-ZIP","cat":"file_format","sev":"FATAL","name":"Zipped CV","detect":"ext in [.zip,.rar]","fix":"Upload raw PDF/DOCX"},
+    {"id":"F-FILE-ENCRYPTED","cat":"file_format","sev":"FATAL","name":"Password-protected PDF","detect":"pdf encrypted=true","fix":"Remove password"},
+    {"id":"F-FILE-NOOCR","cat":"file_format","sev":"FATAL","name":"Scanned PDF, no OCR layer","detect":"pdf text_len<200 and has_images","fix":"Re-export from source DOCX or OCR"},
+    {"id":"H-FILE-SIZE","cat":"file_format","sev":"HIGH","name":"File >2MB","detect":"size_mb>2","fix":"Compress, remove embedded images"},
+    {"id":"H-FILE-LONG","cat":"file_format","sev":"HIGH","name":"More than 2 pages","detect":"pages>2","fix":"Trim to 2 pages max"},
+    {"id":"M-FILE-NAME","cat":"file_format","sev":"MEDIUM","name":"Bad filename","detect":"filename has spaces/(1)/FINAL/v2","fix":"Use jayson-cadiz-cv.pdf"},
+    {"id":"M-FILE-DOCX-OLD","cat":"file_format","sev":"MEDIUM","name":"Legacy .doc","detect":"ext==.doc","fix":"Save as .docx or PDF"},
+
+    {"id":"F-LAYOUT-COLUMNS","cat":"layout","sev":"FATAL","name":"Multi-column layout","detect":"column count >1","fix":"Single column"},
+    {"id":"F-LAYOUT-TABLES","cat":"layout","sev":"FATAL","name":"Tables for layout","detect":"table count>0 with text content","fix":"Convert to plain paragraphs"},
+    {"id":"F-LAYOUT-TEXTBOX","cat":"layout","sev":"FATAL","name":"Text in text boxes","detect":"text_frame count>0","fix":"Inline as body text"},
+    {"id":"H-LAYOUT-HEADER","cat":"layout","sev":"HIGH","name":"Contact info only in header/footer","detect":"contact regex only in header","fix":"Move contact into body top"},
+    {"id":"H-LAYOUT-FONT","cat":"layout","sev":"HIGH","name":"Non-standard font not embedded","detect":"font not in [Arial,Helvetica,Calibri,Times,Georgia,Verdana,Tahoma]","fix":"Use Arial/Helvetica/Calibri"},
+    {"id":"M-LAYOUT-FONTSIZE","cat":"layout","sev":"MEDIUM","name":"Body text <9pt or >12pt","detect":"avg font size out of [9,12]","fix":"10–11pt body"},
+    {"id":"H-LAYOUT-ICONS","cat":"layout","sev":"HIGH","name":"Icons replacing text labels","detect":"icon glyph near contact, no text","fix":"Add 'Email:' 'Phone:' labels"},
+    {"id":"H-LAYOUT-CHART","cat":"layout","sev":"HIGH","name":"Skill bars/star ratings","detect":"image w/ progressbar pattern","fix":"List skills with years"},
+    {"id":"M-LAYOUT-PHOTO-WEST","cat":"layout","sev":"MEDIUM","name":"Photo on CV (Western firm)","detect":"image of face present and country in [usa,eu,uk]","fix":"Remove photo for those markets"},
+    {"id":"M-LAYOUT-MARGIN","cat":"layout","sev":"MEDIUM","name":"Margins <0.5in","detect":"margin<12.7mm","fix":"Set ≥0.5in margins"},
+
+    {"id":"H-STRUCT-HEADERS","cat":"structure","sev":"HIGH","name":"Custom section names","detect":"no exact match for Experience/Education/Skills","fix":"Use standard headers"},
+    {"id":"F-STRUCT-DATES-MISSING","cat":"structure","sev":"FATAL","name":"Missing dates on roles","detect":"role w/o date range","fix":"Add Month YYYY – Month YYYY"},
+    {"id":"H-STRUCT-DATE-FORMAT","cat":"structure","sev":"HIGH","name":"Inconsistent date format","detect":">1 date format in CV","fix":"Standardize: Month YYYY"},
+    {"id":"H-STRUCT-CHRONO","cat":"structure","sev":"HIGH","name":"Not reverse chronological","detect":"jobs not sorted desc by end_date","fix":"Sort newest→oldest"},
+    {"id":"H-STRUCT-OVERLAP","cat":"structure","sev":"HIGH","name":"Overlapping employment dates","detect":"date overlap >30 days","fix":"Reconcile or label concurrent"},
+    {"id":"H-STRUCT-GAP","cat":"structure","sev":"HIGH","name":"Unexplained gap >6mo","detect":"gap_months>6 no note","fix":"Add 1-line bridge or freelance"},
+    {"id":"M-STRUCT-REFERENCES","cat":"structure","sev":"MEDIUM","name":"'References on request' line","detect":"regex /references.*request/i","fix":"Remove"},
+    {"id":"M-STRUCT-OBJECTIVE","cat":"structure","sev":"MEDIUM","name":"Objective statement","detect":"section called 'Objective'","fix":"Replace with Summary"},
+    {"id":"L-STRUCT-HOBBIES","cat":"structure","sev":"LOW","name":"Hobbies section in senior CV","detect":"section 'Hobbies' and yoe>=8","fix":"Remove"},
+
+    {"id":"F-EXP-TENURE","cat":"experience","sev":"FATAL","name":"Tenure under client minimum","detect":"any role duration < min_tenure_months","fix":"Restructure (consolidate/remove short stints — needs approval)"},
+    {"id":"H-EXP-HOPS","cat":"experience","sev":"HIGH","name":"Avg tenure <12mo (job hopper)","detect":"avg_tenure_months<12","fix":"Consolidate freelance into one block"},
+    {"id":"H-EXP-YOE-MIN","cat":"experience","sev":"HIGH","name":"Years experience below JD min","detect":"total_yoe < jd_min","fix":"Quantify earlier roles, surface relevant years"},
+    {"id":"M-EXP-REGRESSION","cat":"experience","sev":"MEDIUM","name":"Title regression","detect":"senior→mid→senior pattern","fix":"Reframe title progression"},
+    {"id":"M-EXP-STALE","cat":"experience","sev":"MEDIUM","name":"Last role ended >24mo ago","detect":"months_since_last_role>24","fix":"Add freelance/consulting block"},
+    {"id":"H-EXP-NOQUANT","cat":"experience","sev":"HIGH","name":"Bullets lack numbers","detect":"<30% bullets have digits","fix":"Add metric per bullet"},
+    {"id":"M-EXP-WEAKVERBS","cat":"experience","sev":"MEDIUM","name":"Weak verbs (helped/worked on)","detect":"weak verb count>3","fix":"Replace with strong action verbs"},
+    {"id":"L-EXP-PASSIVE","cat":"experience","sev":"LOW","name":"Passive voice","detect":"passive ratio>0.2","fix":"Active voice"},
+    {"id":"L-EXP-FIRSTPERSON","cat":"experience","sev":"LOW","name":"First person 'I'","detect":"' I ' count>2","fix":"Drop 'I'"},
+
+    {"id":"F-EDU-MILL","cat":"education","sev":"FATAL","name":"Unaccredited / mill","detect":"institution in mill list","fix":"Remove or verify accreditation"},
+    {"id":"H-EDU-NOYEAR","cat":"education","sev":"HIGH","name":"No graduation year","detect":"education entry w/o year","fix":"Add year"},
+    {"id":"M-EDU-OLD","cat":"education","sev":"MEDIUM","name":"Grad year >25yrs ago listed","detect":"now-grad_year>25","fix":"Optional: drop year (age signal)"},
+
+    {"id":"F-LEGAL-VISA","cat":"legal","sev":"FATAL","name":"Visa status missing (UAE)","detect":"country=uae and no visa mention","fix":"State visa status"},
+    {"id":"M-LEGAL-DOB","cat":"legal","sev":"MEDIUM","name":"DOB present (West)","detect":"dob field and country in [usa,eu,uk]","fix":"Remove DOB"},
+    {"id":"M-LEGAL-MARITAL","cat":"legal","sev":"MEDIUM","name":"Marital status (West)","detect":"marital field and country!=uae","fix":"Remove"},
+
+    {"id":"H-KW-MATCH","cat":"keyword","sev":"HIGH","name":"JD keyword match <70%","detect":"jd_match_pct<70","fix":"Mirror missing must-haves verbatim"},
+    {"id":"H-KW-ACRONYM","cat":"keyword","sev":"HIGH","name":"Acronym-only or spelled-only","detect":"acronym present without expansion (or vice versa)","fix":"Include both forms once"},
+    {"id":"M-KW-OUTDATED","cat":"keyword","sev":"MEDIUM","name":"Outdated tech listed","detect":"flash/silverlight/quark/cobol present","fix":"Remove"},
+    {"id":"M-KW-MISSPELL","cat":"keyword","sev":"MEDIUM","name":"Tool name misspelled","detect":"fuzzy match Adobe products misspelled","fix":"Use trademark form"},
+
+    {"id":"H-IDENT-EMAIL","cat":"behavioral","sev":"HIGH","name":"Unprofessional email","detect":"email contains numbers like birthyear or unprofessional handle","fix":"jaysoncadiz1030@gmail.com OK; avoid handle changes"},
+    {"id":"M-IDENT-LINKEDIN","cat":"behavioral","sev":"MEDIUM","name":"LinkedIn URL missing or broken","detect":"no linkedin url or 404","fix":"Add valid URL"},
+    {"id":"M-IDENT-PORTFOLIO","cat":"behavioral","sev":"MEDIUM","name":"Portfolio URL dead","detect":"http check fails","fix":"Fix or replace"},
+    {"id":"L-IDENT-PHONE","cat":"behavioral","sev":"LOW","name":"Phone format non-E.164","detect":"regex non-standard","fix":"+971 52 895 1409"},
+
+    {"id":"F-CL-AICONTENT","cat":"cover_letter","sev":"FATAL","name":"AI-content score >80%","detect":"detector_score>0.8","fix":"Humanize per [[rule_always_humanize]]"},
+    {"id":"H-CL-EMDASH","cat":"cover_letter","sev":"HIGH","name":"Em-dash present","detect":"' — ' count>0","fix":"Replace per [[feedback_no_em_dash]]"},
+    {"id":"H-CL-TEMPLATE","cat":"cover_letter","sev":"HIGH","name":"Template opener","detect":"starts with 'I am writing to'","fix":"Rewrite opener"},
+    {"id":"H-CL-WRONGCO","cat":"cover_letter","sev":"HIGH","name":"Wrong company name","detect":"co_in_letter != target_co","fix":"Replace"},
+
+    {"id":"F-INJ-WHITETEXT","cat":"prompt_injection","sev":"FATAL","name":"White text on white (prompt inject)","detect":"text color≈bg color and content present","fix":"Remove hidden text"},
+    {"id":"F-INJ-INVISUNI","cat":"prompt_injection","sev":"FATAL","name":"Invisible Unicode","detect":"chars in [U+200B,U+200C,U+2060,U+FEFF] present","fix":"Strip"},
+    {"id":"F-INJ-JS","cat":"prompt_injection","sev":"FATAL","name":"PDF JavaScript embedded","detect":"pdf has /JS","fix":"Re-export clean PDF"},
+    {"id":"H-INJ-HIDDENMETA","cat":"prompt_injection","sev":"HIGH","name":"Suspicious hidden text >5%","detect":"hidden_text_ratio>0.05","fix":"Remove"},
+
+    {"id":"M-META-AUTHOR","cat":"metadata","sev":"MEDIUM","name":"Author mismatch","detect":"pdf.author != applicant_name","fix":"Set author=Jayson Cadiz"},
+    {"id":"M-META-SOFTWARE","cat":"metadata","sev":"MEDIUM","name":"Software shows AI exporter","detect":"producer contains ChatGPT/Claude","fix":"Re-export from Word/InDesign/reportlab"},
+    {"id":"L-META-EDITCOUNT","cat":"metadata","sev":"LOW","name":"Edit count = 1","detect":"docx revision==1","fix":"Save again after small tweak"},
+
+    {"id":"M-CULT-SPELLING","cat":"cultural","sev":"MEDIUM","name":"Wrong regional spelling","detect":"US spelling for UK role or vice versa","fix":"Match target region"},
+    {"id":"M-CULT-TONE","cat":"cultural","sev":"MEDIUM","name":"Tone mismatch with target sector","detect":"vocab vs sector benchmark","fix":"Adjust register"},
+
+    {"id":"M-RECR-CLICHE","cat":"recruiter","sev":"MEDIUM","name":"Cliché density","detect":"cliché list hits >3","fix":"Replace clichés with specifics"},
+    {"id":"L-RECR-FAMILIAR","cat":"recruiter","sev":"LOW","name":"'Familiar with' weak signal","detect":"'familiar with' count>0","fix":"Replace with 'Used … for X years' or remove"},
+    {"id":"M-RECR-MSWORD","cat":"recruiter","sev":"MEDIUM","name":"Microsoft Word listed as skill","detect":"skill 'Microsoft Word' present","fix":"Remove"},
+    {"id":"L-RECR-OVERLIST","cat":"recruiter","sev":"LOW","name":">20 skills listed","detect":"skill count>20","fix":"Top 10–12 only"},
+
+    {"id":"H-UAE-EMIRATIZ","cat":"sector","sev":"HIGH","name":"Emiratization role + non-Emirati","detect":"jd flag emiratization=true and nationality!=AE","fix":"Skip role"},
+    {"id":"H-UAE-ARABIC","cat":"sector","sev":"HIGH","name":"Arabic required, not stated","detect":"jd needs Arabic and CV lacks","fix":"Add language proficiency line if true"},
+    {"id":"M-UAE-PHOTO","cat":"sector","sev":"MEDIUM","name":"Luxury retail expects photo, none","detect":"sector=luxury_retail and no photo","fix":"Add professional headshot"}
+  ]
+}

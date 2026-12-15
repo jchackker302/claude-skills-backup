@@ -1,0 +1,38 @@
+{
+ "product": "Ducon Misty-F 600x600x80 slab",
+ "mm_per_px": 0.632,
+ "size": 1000,
+ "crops": [
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 2659,
+   "cy": 2759
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00047.JPG",
+   "cx": 4511,
+   "cy": 2750
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00048.JPG",
+   "cx": 2659,
+   "cy": 2759
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00048.JPG",
+   "cx": 4511,
+   "cy": 2750
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00049.JPG",
+   "cx": 2659,
+   "cy": 2759
+  },
+  {
+   "file": "D:/DCIM/106MSDCF/05_Misty-F/JPG/DSC00049.JPG",
+   "cx": 4511,
+   "cy": 2750
+  }
+ ],
+ "down": 2
+}

@@ -1,0 +1,60 @@
+{
+  "scene_name": "outdoor_kitchen_bbq_counter",
+  "camera": {"angle": "eye_level", "azimuth_deg": 5, "distance_m": 2.4, "height_m": 1.0, "target": [0, 0, 0.6]},
+  "lighting": "three_point",
+  "objects": [
+    {
+      "type": "stacked_wall",
+      "name": "stone_base",
+      "dimensions_m": [1.6, 0.65, 0.85],
+      "position_m": [0, 0, 0.425],
+      "course_height_m": 0.13,
+      "material_ref": "Natural_Stone_Cladding_Mixed"
+    },
+    {
+      "type": "slab",
+      "name": "countertop",
+      "dimensions_m": [1.72, 0.75, 0.06],
+      "position_m": [0, 0, 0.88],
+      "material_ref": "Light_Grey_Stone_Countertop"
+    },
+    {
+      "type": "box",
+      "name": "grill_body_stainless",
+      "dimensions_m": [0.8, 0.55, 0.18],
+      "position_m": [0, 0, 0.76],
+      "material_ref": "Brushed_Stainless_Steel"
+    },
+    {
+      "type": "bar_array",
+      "name": "grill_grate",
+      "bar_dimensions_m": [0.03, 0.5, 0.02],
+      "position_m": [-0.36, 0, 0.86],
+      "array_axis": "x",
+      "gap_m": 0.02,
+      "count": 14,
+      "material_ref": "Dark_Steel_Grate"
+    },
+    {
+      "type": "box",
+      "name": "access_door_panel",
+      "dimensions_m": [0.02, 0.32, 0.32],
+      "position_m": [0.33, -0.335, 0.35],
+      "material_ref": "Brushed_Stainless_Steel"
+    },
+    {
+      "type": "box",
+      "name": "led_strip_left",
+      "dimensions_m": [0.02, 0.7, 0.015],
+      "position_m": [-0.75, 0, 0.845],
+      "material_ref": "Warm_LED_Emissive"
+    },
+    {
+      "type": "box",
+      "name": "led_strip_right",
+      "dimensions_m": [0.02, 0.7, 0.015],
+      "position_m": [0.75, 0, 0.845],
+      "material_ref": "Warm_LED_Emissive"
+    }
+  ]
+}

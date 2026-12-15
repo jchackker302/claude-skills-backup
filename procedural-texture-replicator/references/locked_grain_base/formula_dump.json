@@ -1,0 +1,322 @@
+{
+ "scene": {
+  "scene": "AGG_PROC",
+  "file": "C:\\Users\\MARKETING.USB\\Desktop\\Ducon-Slab-Textures-Reverse-Engineering_2026-10-22_ODL_Texture_3D_v01_JAYSON\\SlabTextures_RE_v06_tutorial_TUT4.blend",
+  "material": "Material.002",
+  "object": "SLAB_596x596",
+  "dims": [
+   0.6,
+   0.6,
+   0.0
+  ],
+  "uv_layers": [
+   "UVMap"
+  ],
+  "engine": "CYCLES",
+  "samples": 32,
+  "view": "Standard",
+  "look": "None",
+  "exposure": 0.0,
+  "gamma": 1.0,
+  "res": [
+   3000,
+   3000
+  ],
+  "tile": [
+   false,
+   8192
+  ],
+  "denoise": false,
+  "sun": {
+   "energy": 1.0,
+   "angle_deg": 0.53,
+   "rot_deg": [
+    -25.28,
+    -35.76,
+    -0.45
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "world": {
+   "name": "W_AGG",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "strength": 0.15000000596046448
+  },
+  "camera": {
+   "name": "CAM_Top_AGG",
+   "type": "ORTHO",
+   "ortho": 0.6000000238418579,
+   "loc": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "name": "Principled BSDF",
+   "label": "",
+   "type": "ShaderNodeBsdfPrincipled",
+   "inputs": {
+    "Metallic": 0.0,
+    "Roughness": 0.5,
+    "IOR": 1.5,
+    "Alpha": 1.0,
+    "Thin Wall": 0.0,
+    "Diffuse Roughness": 0.0,
+    "Subsurface Weight": 0.0,
+    "Subsurface Radius": [
+     1.0,
+     0.2,
+     0.1
+    ],
+    "Subsurface Scale": 0.005,
+    "Subsurface Anisotropy": 0.0,
+    "Specular IOR Level": 0.5,
+    "Specular Tint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Anisotropic": 0.0,
+    "Anisotropic Rotation": 0.0,
+    "Tangent": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Transmission Weight": 0.0,
+    "Coat Weight": 0.0,
+    "Coat Roughness": 0.03,
+    "Coat IOR": 1.5,
+    "Coat Tint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Coat Normal": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Sheen Weight": 0.0,
+    "Sheen Roughness": 0.5,
+    "Sheen Tint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Emission Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Emission Strength": 0.0,
+    "Thin Film Thickness": 0.0,
+    "Thin Film IOR": 1.33
+   }
+  },
+  {
+   "name": "Material Output",
+   "label": "",
+   "type": "ShaderNodeOutputMaterial",
+   "target": "ALL",
+   "inputs": {
+    "Displacement": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Thickness": 0.0
+   }
+  },
+  {
+   "name": "Bump",
+   "label": "",
+   "type": "ShaderNodeBump",
+   "invert": 1.0,
+   "inputs": {
+    "Strength": 1.0,
+    "Distance": 1.0,
+    "Filter Width": 1.0,
+    "Normal": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Voronoi Texture",
+   "label": "",
+   "type": "ShaderNodeTexVoronoi",
+   "normalize": 0.0,
+   "voronoi_dimensions": "3D",
+   "feature": "DISTANCE_TO_EDGE",
+   "distance": "EUCLIDEAN",
+   "inputs": {
+    "Scale": 350.0,
+    "Detail": 0.0,
+    "Roughness": 0.5,
+    "Lacunarity": 2.0,
+    "Randomness": 1.0
+   }
+  },
+  {
+   "name": "Mapping",
+   "label": "",
+   "type": "ShaderNodeMapping",
+   "vector_type": "POINT",
+   "inputs": {
+    "Location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "Texture Coordinate",
+   "label": "",
+   "type": "ShaderNodeTexCoord",
+   "inputs": {}
+  },
+  {
+   "name": "Noise Texture",
+   "label": "",
+   "type": "ShaderNodeTexNoise",
+   "noise_dimensions": "3D",
+   "noise_type": "FBM",
+   "normalize": 1.0,
+   "inputs": {
+    "Scale": 7.9,
+    "Detail": 15.0,
+    "Roughness": 1.0,
+    "Lacunarity": 2.0,
+    "Distortion": 0.0
+   }
+  },
+  {
+   "name": "Color Ramp",
+   "label": "",
+   "type": "ShaderNodeValToRGB",
+   "ramp": {
+    "interp": "LINEAR",
+    "mode": "RGB",
+    "stops": [
+     [
+      0.4,
+      [
+       0.1425,
+       0.1425,
+       0.1425,
+       1.0
+      ]
+     ],
+     [
+      0.5636,
+      [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "inputs": {}
+  },
+  {
+   "name": "Mix",
+   "label": "",
+   "type": "ShaderNodeMix",
+   "data_type": "RGBA",
+   "blend_type": "MIX",
+   "clamp_factor": 1.0,
+   "inputs": {
+    "Factor": 0.8917
+   }
+  },
+  {
+   "name": "Color Ramp.001",
+   "label": "",
+   "type": "ShaderNodeValToRGB",
+   "ramp": {
+    "interp": "LINEAR",
+    "mode": "RGB",
+    "stops": [
+     [
+      0.0409,
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      0.0955,
+      [
+       0.257,
+       0.257,
+       0.257,
+       1.0
+      ]
+     ],
+     [
+      0.2455,
+      [
+       0.9083,
+       0.9138,
+       1.0,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "inputs": {}
+  }
+ ],
+ "links": [
+  "Principled BSDF.BSDF -> Material Output.Surface",
+  "Bump.Normal -> Principled BSDF.Normal",
+  "Texture Coordinate.UV -> Mapping.Vector",
+  "Mapping.Vector -> Voronoi Texture.Vector",
+  "Mapping.Vector -> Noise Texture.Vector",
+  "Noise Texture.Fac -> Color Ramp.Fac",
+  "Color Ramp.001.Color -> Principled BSDF.Base Color",
+  "Voronoi Texture.Distance -> Mix.B_Color",
+  "Mix.Result_Color -> Bump.Height",
+  "Color Ramp.Color -> Mix.A_Color",
+  "Mix.Result_Color -> Color Ramp.001.Fac"
+ ]
+}

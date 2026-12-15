@@ -1,0 +1,16 @@
+[
+ {
+  "name": "ENGLISH FIRST LANGUAGE",
+  "mode": "forbid",
+  "pattern": "[\u0600-\u06ff]",
+  "scope": "line",
+  "why": "If Jayson asks for English first, the deliverable holds no Arabic script (overlays and copy stay English until he says Arabic)."
+ },
+ {
+  "name": "NUMBERED TIMED SCRIPT",
+  "mode": "forbid",
+  "pattern": "\\d+\\.\\d+s to \\d|(SHOT|BEAT) \\d",
+  "scope": "line",
+  "why": "scripts have no numbering or timestamps (standing rule); gate must fail a timed script and pass the clean one"
+ }
+]

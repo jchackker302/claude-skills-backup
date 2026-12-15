@@ -1,0 +1,87 @@
+{
+  "_note": "G2 gate: 'banned' blocks render, 'warn' prints. Edit freely. Full rules: ducon-rules.md",
+  "banned": [
+    "seasonal care",
+    "we install",
+    "our installation team",
+    "we handle installation",
+    "we will install",
+    "our installers",
+    "installed by us",
+    "we installed",
+    "installed by ducon",
+    "elevate your",
+    "unlock",
+    "seamless",
+    "delve",
+    "in today's",
+    "testament to",
+    "tapestry",
+    "nestled",
+    "embark",
+    "journey of",
+    "game-changer",
+    "game changer",
+    "redefine",
+    "unleash",
+    "boasts",
+    "look no further",
+    "whether you're",
+    "imagine a world",
+    "step into",
+    "where luxury meets",
+    "oasis of"
+  ],
+  "warn": [
+    "climate",
+    "heat",
+    "summer",
+    "we sell",
+    "dining",
+    "ansahak",
+    "AI-powered",
+    "cutting-edge",
+    "state-of-the-art",
+    "transform"
+  ],
+  "hook_max_sec": 1.5,
+  "divisions": {
+    "odl": {
+      "name": "Ducon ODL",
+      "logo": "",
+      "cta": "",
+      "end_line": "This is how we Duconize your outdoor space."
+    },
+    "ind": {
+      "name": "Ducon Industries",
+      "logo": "",
+      "cta": "",
+      "end_line": ""
+    },
+    "eco": {
+      "name": "Ducon ECO",
+      "logo": "",
+      "cta": "",
+      "end_line": ""
+    },
+    "green": {
+      "name": "Ducon Green",
+      "logo": "",
+      "cta": "",
+      "end_line": ""
+    },
+    "carboclave": {
+      "name": "Carboclave",
+      "logo": "",
+      "cta": "",
+      "end_line": ""
+    },
+    "saif": {
+      "name": "Saif AI",
+      "logo": "",
+      "cta": "WhatsApp 056 544 2461",
+      "end_line": "",
+      "cta_required": true
+    }
+  }
+}

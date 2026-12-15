@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "space": "Rolls-Royce Ghost · Urban Night Reel",
+    "description": "CAR REELS METHOD 1 — 20-shot 1-minute portfolio reel. Rolls-Royce Ghost, wet city night, neon reflections. Nano Banana 2 + Kling 2.5, all unlimited. Vertical 9:16 (1080x1920)."
+  },
+  "nodes": [
+    {
+      "key": "n00",
+      "type": "image-generator",
+      "name": "00 · Master Reference — RR Ghost",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "Rolls-Royce Ghost luxury sedan, deep black gloss paint, front three-quarter beauty shot, parked on wet dark asphalt at night, soft city light glow, headlights on, pristine and detailed, Pantheon grille and Spirit of Ecstasy ornament clearly visible. Photorealistic, cinematic, 4K, definitive reference image. Negative: no people, no text, no watermark."
+    },
+    {
+      "key": "n01",
+      "type": "image-generator",
+      "name": "01 · Concept — Crown Silhouette",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "CONCEPT SHOT. Silhouette of a royal crown against a glowing city skyline at night, light rain falling, neon reflections on wet streets below, dramatic backlight, deep blue atmosphere. Photorealistic, cinematic, 4K, high contrast. Negative: no cartoon, no text, no logo."
+    },
+    {
+      "key": "n02",
+      "type": "image-generator",
+      "name": "02 · Concept — Spirit of Ecstasy",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "CONCEPT SHOT. Spirit of Ecstasy hood ornament, silver chrome flying lady, rain droplets on the surface, dramatic studio lighting, deep black background, ethereal cold glow, extreme close-up. Photorealistic, cinematic, 4K. Negative: no car body visible, no environment, no blur."
+    },
+    {
+      "key": "n03",
+      "type": "image-generator",
+      "name": "03 · Env — Wet Boulevard",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "ENVIRONMENT SHOT. Wet city boulevard at night, neon signs reflecting on glossy black road surface, light rain falling, no vehicles, deep perspective, bokeh city lights, blue and orange palette. Photorealistic, cinematic, ultra wide, 4K. Negative: no people, no readable text."
+    },
+    {
+      "key": "n04",
+      "type": "image-generator",
+      "name": "04 · Env — Highway Light Trails",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "ENVIRONMENT SHOT. Empty multi-lane highway at night in rain, long-exposure light trails from distant traffic, wet road mirror reflections, dramatic elevated angle, deep blue atmosphere. Photorealistic, cinematic, 4K. Negative: no visible vehicles, light trails only."
+    },
+    {
+      "key": "n05",
+      "type": "image-generator",
+      "name": "05 · Env — City Skyline Blue Hour",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "ENVIRONMENT SHOT. Modern city skyline at blue hour, glass towers reflecting twilight sky, moody atmosphere, deep blue palette with warm window lights, light haze. Photorealistic, cinematic, wide, 4K. Negative: no people, no text."
+    },
+    {
+      "key": "n06",
+      "type": "image-generator",
+      "name": "06 · Env — Rain Puddle Bokeh",
+      "aspect": "9:16",
+      "sourceKey": null,
+      "prompt": "ENVIRONMENT SHOT. Macro close-up of rain drops striking dark wet pavement, concentric ripples, blurred city light bokeh in the background, deep contrast, moody blue atmosphere. Photorealistic, cinematic, 4K, extreme close. Negative: no sharp background."
+    },
+    {
+      "key": "n07",
+      "type": "image-generator",
+      "name": "07 · Macro — Pantheon Grille",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MACRO SHOT. Rolls-Royce Ghost Pantheon grille, polished chrome vertical bars, rain droplets covering every bar, dramatic side studio lighting, deep shadows between bars, black background, ultra close-up. Photorealistic, cinematic, 4K, high detail. Negative: no environment reflection, no distortion."
+    },
+    {
+      "key": "n08",
+      "type": "image-generator",
+      "name": "08 · Macro — RR Wheel Cap",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MACRO SHOT. Rolls-Royce Ghost wheel centre cap with RR monogram, self-levelling upright, polished chrome, wet road reflection below, rim of cool blue light, dramatic studio lighting, ultra close. Photorealistic, 4K, high detail. Negative: no motion blur."
+    },
+    {
+      "key": "n09",
+      "type": "image-generator",
+      "name": "09 · Macro — Headlight",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MACRO SHOT. Rolls-Royce Ghost LED headlight array, extreme close-up, individual light elements glowing ice white, water droplets on the lens, dramatic dark background, light rays cutting through. Photorealistic, cinematic, 4K, high detail. Negative: no background clutter."
+    },
+    {
+      "key": "n10",
+      "type": "image-generator",
+      "name": "10 · Macro — Body Crease",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MACRO SHOT. Rolls-Royce Ghost body crease line running along the door, deep black gloss paint, a neon light strip reflecting along the body line, rain drops on the paint, dramatic side light. Photorealistic, 4K, high detail. Negative: no wheel visible, no window visible."
+    },
+    {
+      "key": "n11",
+      "type": "image-generator",
+      "name": "11 · Medium — Front 3/4",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MEDIUM SHOT. Rolls-Royce Ghost front three-quarter view, deep black gloss paint, parked on a wet city boulevard at night, neon reflections on the road, headlights on, city light bokeh behind, low angle. Photorealistic, cinematic, 4K. Negative: no people, driver not visible."
+    },
+    {
+      "key": "n12",
+      "type": "image-generator",
+      "name": "12 · Medium — Rear 3/4",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MEDIUM SHOT. Rolls-Royce Ghost rear three-quarter view, deep black gloss paint, taillights glowing red, reflected on the wet road below, city boulevard background, light rain. Photorealistic, cinematic, 4K. Negative: no people."
+    },
+    {
+      "key": "n13",
+      "type": "image-generator",
+      "name": "13 · Medium — Side Profile",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MEDIUM SHOT. Rolls-Royce Ghost side profile, black gloss paint, parked on a dark wet road, a single dramatic overhead light creating a roofline highlight, deep shadow below, minimal background. Photorealistic, cinematic, 4K. Negative: no background clutter."
+    },
+    {
+      "key": "n14",
+      "type": "image-generator",
+      "name": "14 · Medium — Low Angle Front",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "MEDIUM SHOT. Rolls-Royce Ghost front view from a low ground-level angle, headlights blazing, rain falling through the light beams, wet road reflecting the car below, dramatic. Photorealistic, cinematic, 4K. Negative: no people visible."
+    },
+    {
+      "key": "n15",
+      "type": "image-generator",
+      "name": "15 · Hero — City Boulevard",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "HERO SHOT. Rolls-Royce Ghost parked on a wide city boulevard at night, the wet road reflecting the full car silhouette, illuminated towers and city skyline behind, headlights on, light rain. Photorealistic, cinematic, epic scale, 4K. Negative: no people."
+    },
+    {
+      "key": "n16",
+      "type": "image-generator",
+      "name": "16 · Hero — Glass Bridge",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "HERO SHOT. Rolls-Royce Ghost on an illuminated glass bridge at night, the city spread out and glowing below through the bridge deck, headlights on, rain, deep blue atmosphere, epic scale. Photorealistic, cinematic, 4K, wide. Negative: no people."
+    },
+    {
+      "key": "n17",
+      "type": "image-generator",
+      "name": "17 · Hero — Underground Carpark",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "HERO SHOT. Rolls-Royce Ghost in an empty underground carpark, dramatic ceiling uplighting casting deep shadows, polished concrete floor reflecting the car, cinematic atmosphere, black and gold light palette. Photorealistic, cinematic, 4K. Negative: no people."
+    },
+    {
+      "key": "n18",
+      "type": "image-generator",
+      "name": "18 · Action — Street Glide",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "ACTION SHOT. Rolls-Royce Ghost gliding down a wet city street at night, speed creating soft light-trail blur on either side, headlights cutting through rain, the vehicle sharp and clear, motion energy. Photorealistic, cinematic, 4K. Negative: no cartoon blur, keep vehicle sharp."
+    },
+    {
+      "key": "n19",
+      "type": "image-generator",
+      "name": "19 · Action — Water Spray",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "ACTION SHOT. Rolls-Royce Ghost passing the camera at low speed, water spray arcing from the front wheel, city light bokeh behind, dramatic backlight catching the water droplets, low side angle. Photorealistic, cinematic, 4K. Negative: no sharp background."
+    },
+    {
+      "key": "n20",
+      "type": "image-generator",
+      "name": "20 · Action — Spotlight Arrival",
+      "aspect": "9:16",
+      "sourceKey": "n00",
+      "toHandle": "reference",
+      "prompt": "ACTION SHOT. Rolls-Royce Ghost stopped under a single dramatic spotlight in an empty black space, a cone of light illuminating the car from above, minimal environment, theatrical prestige moment. Photorealistic, cinematic, 4K, high contrast. Negative: no background clutter."
+    },
+    {
+      "key": "n21",
+      "type": "video-generator",
+      "name": "21 · Video — Concept Crown",
+      "sourceKey": "n01",
+      "toHandle": "first-frame",
+      "prompt": "Slow cinematic push-in, camera moves steadily forward, light rain drifting, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n22",
+      "type": "video-generator",
+      "name": "22 · Video — Spirit of Ecstasy",
+      "sourceKey": "n02",
+      "toHandle": "first-frame",
+      "prompt": "Slow creep push-in toward the ornament, subtle rotation of light, water droplets glinting, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n23",
+      "type": "video-generator",
+      "name": "23 · Video — Wet Boulevard",
+      "sourceKey": "n03",
+      "toHandle": "first-frame",
+      "prompt": "Slow drift forward down the boulevard, subtle parallax, rain falling, neon reflections shimmering, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n24",
+      "type": "video-generator",
+      "name": "24 · Video — Highway Light Trails",
+      "sourceKey": "n04",
+      "toHandle": "first-frame",
+      "prompt": "Slow drift left across the highway, subtle parallax, light trails flowing, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n25",
+      "type": "video-generator",
+      "name": "25 · Video — City Skyline",
+      "sourceKey": "n05",
+      "toHandle": "first-frame",
+      "prompt": "Slow push-in toward the skyline, gentle haze movement, window lights twinkling, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n26",
+      "type": "video-generator",
+      "name": "26 · Video — Rain Puddle",
+      "sourceKey": "n06",
+      "toHandle": "first-frame",
+      "prompt": "Static camera, rain drops striking the puddle in real time, ripples expanding, bokeh shimmering, smooth and natural, realistic physics, no speed ramp."
+    },
+    {
+      "key": "n27",
+      "type": "video-generator",
+      "name": "27 · Video — Pantheon Grille",
+      "sourceKey": "n07",
+      "toHandle": "first-frame",
+      "prompt": "Slow creep push-in across the grille, water droplets glinting, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n28",
+      "type": "video-generator",
+      "name": "28 · Video — RR Wheel Cap",
+      "sourceKey": "n08",
+      "toHandle": "first-frame",
+      "prompt": "Slow orbit around the wheel centre, the RR monogram staying upright, smooth circular path, controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n29",
+      "type": "video-generator",
+      "name": "29 · Video — Headlight",
+      "sourceKey": "n09",
+      "toHandle": "first-frame",
+      "prompt": "Slow creep push-in from the left across the headlight, light elements shimmering, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n30",
+      "type": "video-generator",
+      "name": "30 · Video — Body Crease",
+      "sourceKey": "n10",
+      "toHandle": "first-frame",
+      "prompt": "Slow pan left to right following the body line, neon reflection sliding along the crease, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n31",
+      "type": "video-generator",
+      "name": "31 · Video — Front 3/4",
+      "sourceKey": "n11",
+      "toHandle": "first-frame",
+      "prompt": "Slow orbit left to right around the car, low angle, smooth circular path, controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n32",
+      "type": "video-generator",
+      "name": "32 · Video — Rear 3/4",
+      "sourceKey": "n12",
+      "toHandle": "first-frame",
+      "prompt": "Slow orbit right to left around the rear, low angle, taillights glowing, smooth circular path, controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n33",
+      "type": "video-generator",
+      "name": "33 · Video — Side Profile",
+      "sourceKey": "n13",
+      "toHandle": "first-frame",
+      "prompt": "Slow push toward the car, perfectly level, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n34",
+      "type": "video-generator",
+      "name": "34 · Video — Low Angle Front",
+      "sourceKey": "n14",
+      "toHandle": "first-frame",
+      "prompt": "Slow push-in at ground level toward the front, rain falling through the headlight beams, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n35",
+      "type": "video-generator",
+      "name": "35 · Video — City Boulevard",
+      "sourceKey": "n15",
+      "toHandle": "first-frame",
+      "prompt": "Slow push toward the vehicle, low angle, light rain, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n36",
+      "type": "video-generator",
+      "name": "36 · Video — Glass Bridge",
+      "sourceKey": "n16",
+      "toHandle": "first-frame",
+      "prompt": "Slow pull-back reveal, the city below coming into frame, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    },
+    {
+      "key": "n37",
+      "type": "video-generator",
+      "name": "37 · Video — Underground Carpark",
+      "sourceKey": "n17",
+      "toHandle": "first-frame",
+      "prompt": "Slow orbit around the car, low angle, dramatic uplight shifting, smooth circular path, controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n38",
+      "type": "video-generator",
+      "name": "38 · Video — Street Glide",
+      "sourceKey": "n18",
+      "toHandle": "first-frame",
+      "prompt": "Tracking shot, camera matches the vehicle speed, vehicle sharp, surroundings flowing past, smooth and controlled, linear motion, no speed ramp."
+    },
+    {
+      "key": "n39",
+      "type": "video-generator",
+      "name": "39 · Video — Water Spray",
+      "sourceKey": "n19",
+      "toHandle": "first-frame",
+      "prompt": "Low side static camera, the vehicle passes, water spray arcing in real time, realistic physics, smooth and natural, no speed ramp, no overcranking."
+    },
+    {
+      "key": "n40",
+      "type": "video-generator",
+      "name": "40 · Video — Spotlight Arrival",
+      "sourceKey": "n20",
+      "toHandle": "first-frame",
+      "prompt": "Slow push-in toward the car as it sits still under the spotlight, smooth and controlled, linear motion, no speed ramp, realistic physics."
+    }
+  ],
+  "edges": [
+    {"from": "n00", "fromHandle": "output", "to": "n07", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n08", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n09", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n10", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n11", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n12", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n13", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n14", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n15", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n16", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n17", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n18", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n19", "toHandle": "reference"},
+    {"from": "n00", "fromHandle": "output", "to": "n20", "toHandle": "reference"},
+    {"from": "n01", "fromHandle": "output", "to": "n21", "toHandle": "first-frame"},
+    {"from": "n02", "fromHandle": "output", "to": "n22", "toHandle": "first-frame"},
+    {"from": "n03", "fromHandle": "output", "to": "n23", "toHandle": "first-frame"},
+    {"from": "n04", "fromHandle": "output", "to": "n24", "toHandle": "first-frame"},
+    {"from": "n05", "fromHandle": "output", "to": "n25", "toHandle": "first-frame"},
+    {"from": "n06", "fromHandle": "output", "to": "n26", "toHandle": "first-frame"},
+    {"from": "n07", "fromHandle": "output", "to": "n27", "toHandle": "first-frame"},
+    {"from": "n08", "fromHandle": "output", "to": "n28", "toHandle": "first-frame"},
+    {"from": "n09", "fromHandle": "output", "to": "n29", "toHandle": "first-frame"},
+    {"from": "n10", "fromHandle": "output", "to": "n30", "toHandle": "first-frame"},
+    {"from": "n11", "fromHandle": "output", "to": "n31", "toHandle": "first-frame"},
+    {"from": "n12", "fromHandle": "output", "to": "n32", "toHandle": "first-frame"},
+    {"from": "n13", "fromHandle": "output", "to": "n33", "toHandle": "first-frame"},
+    {"from": "n14", "fromHandle": "output", "to": "n34", "toHandle": "first-frame"},
+    {"from": "n15", "fromHandle": "output", "to": "n35", "toHandle": "first-frame"},
+    {"from": "n16", "fromHandle": "output", "to": "n36", "toHandle": "first-frame"},
+    {"from": "n17", "fromHandle": "output", "to": "n37", "toHandle": "first-frame"},
+    {"from": "n18", "fromHandle": "output", "to": "n38", "toHandle": "first-frame"},
+    {"from": "n19", "fromHandle": "output", "to": "n39", "toHandle": "first-frame"},
+    {"from": "n20", "fromHandle": "output", "to": "n40", "toHandle": "first-frame"}
+  ]
+}

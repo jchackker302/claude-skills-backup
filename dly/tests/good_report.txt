@@ -1,0 +1,7 @@
+DLY
+GOAL: all 37 BIM renders reviewed and their patterns turned into gate rules, so no prompt ships on 6 of 37 renders
+THE THING: review the remaining 31 BIM renders before the rules are final
+WHY NECESSARY: without it, the rules rest on 6 of 37 renders and the gate would ship with unchecked patterns
+DONE: all 37 renders read; rules file written with evidence IDs; gate run on bad and good samples
+PROOF: style_gate.py bad sample RESULT: FAIL (7 codes); good sample RESULT: PASS; A_01 to C_37 read in this session
+NOT DONE (other candidates): none for this task

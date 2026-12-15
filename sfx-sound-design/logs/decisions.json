@@ -1,0 +1,612 @@
+[
+ {
+  "frame": 0,
+  "kind": "assembly",
+  "objects": [
+   "Leaf0",
+   "MadeUp_Page_PreFlip"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 492,
+  "kind": "assembly",
+  "objects": [
+   "Leaf0",
+   "MadeUp_Page_PreFlip"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 28,
+  "kind": "mechanic",
+  "objects": [
+   "Opening title page flip",
+   "Magazine"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 719,
+  "kind": "mechanic",
+  "objects": [
+   "Opening title page flip",
+   "Magazine"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 35,
+  "kind": "assembly",
+  "objects": [
+   "ISL3_Root"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 231,
+  "kind": "assembly",
+  "objects": [
+   "ISL3_Root"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 53,
+  "kind": "brick",
+  "objects": [
+   "B3S_010",
+   "B3S_014"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 121,
+  "kind": "brick",
+  "objects": [
+   "B3S_010",
+   "B3S_014"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 58,
+  "kind": "mechanic",
+  "objects": [
+   "Drawer_2"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 719,
+  "kind": "mechanic",
+  "objects": [
+   "Drawer_2"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 66,
+  "kind": "brick",
+  "objects": [
+   "B3D_032",
+   "B3D_026"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 121,
+  "kind": "brick",
+  "objects": [
+   "B3D_032",
+   "B3D_026"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 74,
+  "kind": "mechanic",
+  "objects": [
+   "Cabinet",
+   "Drawer_3"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 719,
+  "kind": "mechanic",
+  "objects": [
+   "Cabinet",
+   "Drawer_3"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 79,
+  "kind": "brick",
+  "objects": [
+   "B3D_044",
+   "B3D_048"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 121,
+  "kind": "brick",
+  "objects": [
+   "B3D_044",
+   "B3D_048"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 93,
+  "kind": "mechanic",
+  "objects": [
+   "Countertop",
+   "Cooking_Bars"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 120,
+  "kind": "mechanic",
+  "objects": [
+   "Countertop",
+   "Cooking_Bars"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 110,
+  "kind": "camera",
+  "objects": [
+   "CAM_FIRST_PAGE_REF"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 580,
+  "kind": "camera",
+  "objects": [
+   "CAM_FIRST_PAGE_REF"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 159,
+  "kind": "camera",
+  "objects": [
+   "CAM_MAIN_T"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 365,
+  "kind": "camera",
+  "objects": [
+   "CAM_MAIN_T"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 220,
+  "kind": "mechanic",
+  "objects": [
+   "CTL_ISL4",
+   "CTL_ISL3"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 221,
+  "kind": "mechanic",
+  "objects": [
+   "CTL_ISL4",
+   "CTL_ISL3"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 241,
+  "kind": "assembly",
+  "objects": [
+   "Leaf1"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 492,
+  "kind": "assembly",
+  "objects": [
+   "Leaf1"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 262,
+  "kind": "mechanic",
+  "objects": [
+   "MEDIUM_COPY_Drawer_1"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 943,
+  "kind": "mechanic",
+  "objects": [
+   "MEDIUM_COPY_Drawer_1"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 279,
+  "kind": "assembly",
+  "objects": [
+   "ISL4_Root"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 450,
+  "kind": "assembly",
+  "objects": [
+   "ISL4_Root"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 282,
+  "kind": "mechanic",
+  "objects": [
+   "MEDIUM_COPY_Drawer_2"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 943,
+  "kind": "mechanic",
+  "objects": [
+   "MEDIUM_COPY_Drawer_2"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 287,
+  "kind": "brick",
+  "objects": [
+   "B4D_034",
+   "B4S_017"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 316,
+  "kind": "brick",
+  "objects": [
+   "B4D_034",
+   "B4S_017"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 297,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Cabinet",
+   "MEDIUM_COPY_Cabinet"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 943,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Cabinet",
+   "MEDIUM_COPY_Cabinet"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 300,
+  "kind": "brick",
+  "objects": [
+   "B4D_122",
+   "B4D_124"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 345,
+  "kind": "brick",
+  "objects": [
+   "B4D_122",
+   "B4D_124"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 313,
+  "kind": "brick",
+  "objects": [
+   "B4S_087_up",
+   "B4S_088"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 336,
+  "kind": "brick",
+  "objects": [
+   "B4S_087_up",
+   "B4S_088"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 327,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Top",
+   "C4_Grill"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 348,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Top",
+   "C4_Grill"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 350,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Drawer_1"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 350,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Drawer_1"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 370,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Drawer_2"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 370,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Drawer_2"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 390,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Drawer_3"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 390,
+  "kind": "mechanic",
+  "objects": [
+   "C4_Drawer_3"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 471,
+  "kind": "assembly",
+  "objects": [
+   "Leaf_4_to_5"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 719,
+  "kind": "assembly",
+  "objects": [
+   "Leaf_4_to_5"
+  ],
+  "decision": "no_sound",
+  "reason": "hidden for render (verified visibility)"
+ },
+ {
+  "frame": 492,
+  "kind": "mechanic",
+  "objects": [
+   "CTL_ISL5"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 492,
+  "kind": "mechanic",
+  "objects": [
+   "CTL_ISL5"
+  ],
+  "decision": "no_sound",
+  "reason": "controller/camera: no visible source"
+ },
+ {
+  "frame": 513,
+  "kind": "assembly",
+  "objects": [
+   "ISL5_Root"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 686,
+  "kind": "assembly",
+  "objects": [
+   "ISL5_Root"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 521,
+  "kind": "brick",
+  "objects": [
+   "B5D_036",
+   "B5S_018"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 550,
+  "kind": "brick",
+  "objects": [
+   "B5D_036",
+   "B5S_018"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 531,
+  "kind": "mechanic",
+  "objects": [
+   "C5_Cabinet"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 570,
+  "kind": "mechanic",
+  "objects": [
+   "C5_Cabinet"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 534,
+  "kind": "brick",
+  "objects": [
+   "B5D_081",
+   "B5D_123"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 563,
+  "kind": "brick",
+  "objects": [
+   "B5D_081",
+   "B5D_123"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 547,
+  "kind": "brick",
+  "objects": [
+   "B5S_090",
+   "B5S_090_up"
+  ],
+  "decision": "MISSING_ASSET",
+  "reason": "no short stone/ceramic impact in the measured library; not replaced with an unrelated sound (spec rule 5)"
+ },
+ {
+  "frame": 570,
+  "kind": "brick",
+  "objects": [
+   "B5S_090",
+   "B5S_090_up"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ },
+ {
+  "frame": 563,
+  "kind": "mechanic",
+  "objects": [
+   "C5_Top",
+   "C5_Grill"
+  ],
+  "decision": "cue",
+  "reason": "covered by placed cue within 3 frames"
+ },
+ {
+  "frame": 584,
+  "kind": "mechanic",
+  "objects": [
+   "C5_Top",
+   "C5_Grill"
+  ],
+  "decision": "OPEN",
+  "reason": "visibility and sound not yet decided"
+ }
+]

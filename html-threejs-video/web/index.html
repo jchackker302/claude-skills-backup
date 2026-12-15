@@ -1,0 +1,347 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SAIF Tutorial</title>
+<style>
+:root{--bg:#0e0e0f;--orange:#e8731a;--text:#f3efe9;--grey:#9a958e;--dim:#5a5651}
+*{box-sizing:border-box;margin:0}
+html{width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);transform-origin:0 0}
+#glow{position:absolute;left:-200px;top:-100px;width:1300px;height:1280px;transform-origin:650px 660px;
+ background:radial-gradient(ellipse 640px 700px at 650px 660px,rgba(232,115,26,.58),rgba(232,115,26,.26) 42%,rgba(232,115,26,.09) 72%,transparent 100%)}
+#floor{position:absolute;left:150px;top:1010px;width:600px;height:40px;background:radial-gradient(ellipse at center,rgba(232,115,26,.28),transparent 70%);filter:blur(8px)}
+canvas{position:absolute;left:0;top:0;pointer-events:none}
+#flash{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;opacity:0;z-index:6;background:radial-gradient(ellipse at 24% 52%,rgba(255,196,130,.95),rgba(232,115,26,.55) 45%,rgba(232,115,26,0) 75%)}
+#panel{position:absolute;left:940px;top:0;width:900px;height:1080px;transform-origin:0 540px;will-change:transform}
+#eyebrow{position:absolute;top:118px;font-weight:700;font-size:26px;letter-spacing:.14em;color:var(--orange)}
+#title{position:absolute;top:158px;font-weight:700;font-size:60px;line-height:1.14}
+.row{position:absolute;left:0;width:860px;height:120px}
+.num{position:absolute;left:0;top:0;width:68px;height:68px;border-radius:50%;border:3px solid var(--dim);text-align:center;font-weight:700;font-size:34px;line-height:62px;color:var(--dim)}
+.ttl{position:absolute;left:96px;top:-2px;font-weight:700;font-size:40px;white-space:nowrap}
+.cap{position:absolute;left:96px;top:58px;font-size:27px;color:var(--grey);width:760px}
+#end{position:absolute;left:0;top:130px;width:880px;opacity:0}
+#end .e1{font-weight:700;font-size:28px;letter-spacing:.14em;color:var(--orange)}
+#end .e2{font-weight:700;font-size:74px;line-height:1.1;margin-top:14px}
+#end .pill{display:inline-block;margin-top:28px;padding:6px 40px 10px;border-radius:70px;background:var(--orange);color:#fff;font-weight:700;font-size:62px;letter-spacing:.02em}
+#end .e3{margin-top:18px;font-size:30px;color:var(--grey)}
+#qrs{position:absolute;left:0;top:500px;display:flex;gap:30px}
+.qr{width:290px;opacity:0}
+.qr .card{background:#fff;border-radius:22px;padding:14px;width:250px;height:250px;margin:0 20px}
+.qr img{width:222px;height:222px;display:block}
+.qr .lbl{margin-top:14px;font-weight:700;font-size:27px;color:var(--text);text-align:center;white-space:nowrap}
+.qr .sub{font-size:22px;color:var(--grey);text-align:center;margin-top:2px}
+#chip{position:absolute;left:96px;top:0;padding:8px 30px 12px;border-radius:40px;border:3px solid var(--orange);background:rgba(232,115,26,.16);color:var(--orange);font-weight:700;font-size:32px;opacity:0}
+#foot{position:absolute;left:0;top:962px;font-weight:700;font-size:30px;color:var(--grey)}
+#slams{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:8;pointer-events:none}
+.slam{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 50% 50%,rgba(52,28,8,.985),rgba(8,8,9,.985) 70%)}
+.slam .ln{font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;line-height:1.0;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:#fff}
+.slam .ln.hlp{background:#e8731a;padding:0 40px 8px;margin-top:10px;transform-origin:left center}
+.slam .ch{display:inline-block;will-change:transform}
+#laser{position:absolute;left:-300px;top:520px;width:2500px;height:7px;z-index:9;pointer-events:none;opacity:0;border-radius:4px;
+ background:linear-gradient(90deg,transparent,rgba(255,150,60,0) 8%,#ff9a3c 35%,#fff 50%,#ff9a3c 65%,transparent 92%);
+ box-shadow:0 0 30px 8px rgba(232,115,26,.75),0 0 90px 22px rgba(232,115,26,.35)}
+mark.hl{--p:0;color:inherit;background:linear-gradient(rgba(232,115,26,.78),rgba(232,115,26,.78)) left bottom/calc(var(--p)*100%) 62% no-repeat;padding:0 5px;border-radius:3px}
+#bar{position:absolute;left:0;top:1036px;width:860px;height:5px;background:#2a2927;border-radius:3px}
+#barf{height:5px;background:var(--orange);border-radius:3px;width:0}
+</style></head><body>
+<div id="glow"></div><div id="flash"></div><div id="slams"></div><div id="laser"></div><div id="floor"></div>
+<div id="panel">
+  <div id="eyebrow">DUCON SAIF &nbsp;·&nbsp; HOW IT WORKS</div>
+  <div id="title">Design your outdoor<br>space on WhatsApp</div>
+  <div id="rows"></div>
+  <div id="end"><div class="e1">START YOUR DESIGN</div><div class="e2">Chat with SAIF<br>on WhatsApp</div><div class="pill">056 544 2461</div><div class="e3">Free to try &nbsp;·&nbsp; Arabic and English</div>
+    <div id="qrs">
+      <div class="qr" id="qr1"><div class="card"><img src="qr_dubai.svg" alt=""></div><div class="lbl">Dubai showroom</div><div class="sub">Scan to chat with SAIF</div></div>
+      <div class="qr" id="qr2"><div class="card"><img src="qr_abudhabi.svg" alt=""></div><div class="lbl">Abu Dhabi showroom</div><div class="sub">Scan to chat with SAIF</div></div>
+    </div></div>
+  <div id="foot">WhatsApp &nbsp;056 544 2461</div>
+  <div id="bar"><div id="barf"></div></div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const STEPS=[["Share a photo of your space","Open WhatsApp and send SAIF a <mark class=\"hl\">photo</mark> of your yard or patio."],
+ ["Tell SAIF your ideas","Say what you imagine: <mark class=\"hl\">pergola, seating, kitchen, fountain.</mark>"],
+ ["Get your design","SAIF replies with a <mark class=\"hl\">design</mark> of your own space."],
+ ["Visit our showroom","Happy with it? Visit a Ducon <mark class=\"hl\">showroom</mark> to choose your materials."]];
+const ROWY=[340,485,630,775], STARTS=[0,4.2,10.8,21], ENDT=26, DUR=30;
+const rowsEl=document.getElementById('rows'), rows=[];
+STEPS.forEach((s,i)=>{const r=document.createElement('div');r.className='row';r.style.top=ROWY[i]+'px';
+ r.innerHTML=`<div class="num">${i+1}</div><div class="ttl">${s[0]}</div><div class="cap">${s[1]}</div>`;
+ if(i==2){const c=document.createElement('div');c.id='chip';c.textContent='A few moments later…';c.style.top='-6px';c.style.left='490px';c.style.whiteSpace='nowrap';c.style.fontSize='28px';c.style.padding='6px 24px 9px';r.appendChild(c)}
+ rowsEl.appendChild(r);rows.push(r)});
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=p=>1-Math.pow(1-clamp(p),3);
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const ORANGE=[232,115,26], WHITE=[243,239,233], GREYC=[90,86,81], TGREY=[150,146,140];
+
+function panelOld(t){
+ const e=ease((t-ENDT)/0.5);
+ rows.forEach((r,i)=>{
+  const t0=STARTS[i], t1=(i<3?STARTS[i+1]:ENDT);
+  const a=ease((t-t0)/0.45)*(1-ease((t-t1)/0.45)) + (t>=t1+0.45?0:0);
+  const done=t>=t1?1:0;
+  const on=(t>=t0&&t<t1)?a:(t>=t1?0:0);
+  const num=r.querySelector('.num'),ttl=r.querySelector('.ttl'),cap=r.querySelector('.cap');
+  const col=on>0.01?mix(TGREY,WHITE,on):(done?[120,116,110]:TGREY);
+  ttl.style.color=`rgb(${col})`; ttl.style.transform=`scale(${1+0.1*on})`; ttl.style.transformOrigin='left center';
+  cap.style.opacity=on;
+  const nc=on>0.01?mix(GREYC,ORANGE,on):(done?ORANGE:GREYC);
+  num.style.borderColor=`rgb(${nc})`; num.style.background=on>0.5?'rgb(232,115,26)':'transparent';
+  num.style.color=on>0.5?'#fff':`rgb(${nc})`; num.textContent=(done&&on<0.5)?'✓':(i+1);
+  r.style.opacity=1-e;
+ });
+ for(const id of ['eyebrow','title','foot']) document.getElementById(id).style.opacity=1-e;
+ document.getElementById('end').style.opacity=e;
+ document.getElementById('end').style.transform=`translateY(${(1-e)*24}px)`;
+ const chip=document.getElementById('chip');
+ chip.style.opacity=(t>=10.3&&t<13.2)?(t<12.8?ease((t-10.3)/0.3):1-clamp((t-12.8)/0.4)):0;
+ document.getElementById('barf').style.width=(860*t/DUR)+'px';
+}
+
+// ---------- elastic panel (replaces panel above; no two texts ever share a spot) ----------
+const spring=(p,d=6.5,f=12)=>p<=0?0:1-Math.exp(-d*p)*Math.cos(f*p);
+const eIn=p=>{p=clamp(p);return p*p*p};
+const $=id=>document.getElementById(id);
+const EXIT0=25.0, ENTER0=25.45;
+const ZOOM_IN=4.0, ZOOM_OUT=10.8, ZOOM_D=21, ZOOM_Y=-4.0;   // typing close-up (camera distance / look-at height)
+function pop(el,p,{dy=0,dx=0,s0=1,d=6.5,f=12}={}){ // spring translate/scale + quick fade
+ const k=spring(p,d,f), a=clamp(p/0.12);
+ el.style.opacity=a; el.style.transform=`translate(${(1-k)*dx}px,${(1-k)*dy}px) scale(${s0+(1-s0)*k})`;
+}
+function panel(t){
+ const exit=eIn((t-EXIT0)/0.4);                       // everything left slides out first
+ const outX=-90*exit, outA=1-exit;
+ // header (springs in at start)
+ const eb=$('eyebrow'),ti=$('title');
+ pop(eb,t-0.1,{dy:-24}); pop(ti,t-0.2,{dy:34});
+ for(const el of [eb,ti]){el.style.opacity=parseFloat(el.style.opacity)*outA; el.style.transform=`translate(${outX}px,0) `+el.style.transform;}
+ // rows
+ rows.forEach((r,i)=>{
+  const t0=STARTS[i], t1=(i<3?STARTS[i+1]:EXIT0);
+  const act=t>=t0&&t<t1, done=t>=t1;
+  const num=r.querySelector('.num'),ttl=r.querySelector('.ttl'),cap=r.querySelector('.cap');
+  const base=0.55+0.1*i;                                // rows spring in on load, staggered
+  const rin=spring(t-base,6.2,11), ra=clamp((t-base)/0.12);
+  r.style.opacity=ra*outA; r.style.transform=`translate(${(1-rin)*70+outX+((window.__rx&&window.__rx[i])||0)}px,0)`;
+  const p=t-t0;
+  const on=act?clamp(p/0.18):(done?0:0);
+  const col=act?mix(TGREY,WHITE,on):(done?[120,116,110]:TGREY);
+  ttl.style.color=`rgb(${col})`; ttl.style.transformOrigin='left center';
+  ttl.style.transform=`scale(${act?1+0.1*spring(p,6.5,12):1})`;
+  const nc=act?mix(GREYC,ORANGE,on):(done?ORANGE:GREYC);
+  num.style.borderColor=`rgb(${nc})`; num.style.background=(act&&on>0.4)?'rgb(232,115,26)':'transparent';
+  num.style.color=(act&&on>0.4)?'#fff':`rgb(${nc})`;
+  num.textContent=done?'✓':(i+1);
+  const ns=act?0.55+0.45*spring(p,5.8,13):(done?1+0.0:1);   // number pops with elastic overshoot
+  const dp=done?spring(t-t1,6,13):1;
+  num.style.transform=`scale(${act?ns:(done?0.8+0.2*dp:1)})`;
+  // caption: slides + springs in only while active, gone before the next one starts
+  const ci=act?clamp((p-0.12)/0.12):0, cs=act?spring(p-0.12,6.5,12):0;
+  cap.style.opacity=ci; cap.style.transform=`translate(${(1-cs)*34}px,0)`;
+  cap.querySelectorAll('mark.hl').forEach(m=>m.style.setProperty('--p',(act&&window.__KIN)?Math.max(0,Math.min(1.05,spring(p-0.38,6,12))):0));
+ });
+ $('foot').style.opacity=clamp((t-1.2)/0.3)*outA; $('foot').style.transform=`translate(${outX}px,0)`;
+ // chip: elastic pop in, quick shrink out; sits beside the step-3 title, never over text
+ const chip=$('chip'); let cs=0;
+ if(t>=11.0&&t<12.85) cs=spring(t-11.0,5.5,13); else if(t>=12.85&&t<13.1) cs=1-eIn((t-12.85)/0.25);
+ chip.style.opacity=(t>=11.0&&t<13.1)?clamp((t-11.0)/0.1):0;
+ chip.style.transform=`scale(${Math.max(0,cs)})`; chip.style.transformOrigin='left center';
+ // end card: starts only after rows are gone; each line springs in, staggered
+ const end=$('end'); end.style.opacity=1; end.style.transform='none';
+ const seq=[['.e1',0,{dy:30}],['.e2',0.12,{dy:60,d:6,f:11}],['.pill',0.3,{dy:20,s0:0.6,d:5.2,f:13}],['.e3',0.5,{dy:24}],['#qr1',0.75,{dy:50,s0:0.6,d:5.2,f:13}],['#qr2',0.9,{dy:50,s0:0.6,d:5.2,f:13}]];
+ for(const [sel,dl,o] of seq){const el=end.querySelector(sel); if(t<ENTER0){el.style.opacity=0;el.style.transform='scale(.6)';} else pop(el,t-ENTER0-dl,o)}
+ end.querySelector('.pill').style.transformOrigin='left center';
+ $('barf').style.width=(860*t/DUR)+'px';
+}
+
+// ---------------- three.js iPhone ----------------
+const CW=1920,CH=1080;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(CW,CH);renderer.setPixelRatio(1);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+document.body.appendChild(renderer.domElement);
+// auto-fit: scale the 1920x1080 stage to any window (letterboxed, centred); sharper 3D when scaled up
+function fit(){
+ const s=Math.min(innerWidth/1920,innerHeight/1080);
+ document.body.style.transform=`scale(${s})`;
+ document.body.style.left=((innerWidth-1920*s)/2)+'px';
+ document.body.style.top=((innerHeight-1080*s)/2)+'px';
+ renderer.setPixelRatio(Math.min(2,Math.max(1,s*(window.devicePixelRatio||1))));
+ renderer.setSize(CW,CH);
+ if(window.__last!==undefined) window.renderAt(window.__last);
+}
+addEventListener('resize',fit);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.9;
+const cam=new THREE.PerspectiveCamera(28,CW/CH,1,200);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-14,18,24);scene.add(key);
+const rim=new THREE.DirectionalLight(0xff8a30,3.2);rim.position.set(18,6,-14);scene.add(rim);
+const rim2=new THREE.DirectionalLight(0xff9a50,1.6);rim2.position.set(-20,-4,-10);scene.add(rim2);
+
+const PW=7.06,PH=14.66,PD=0.82,R=1.05;
+function rrShape(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);
+ s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,1.5*Math.PI);return s}
+const phone=new THREE.Group();scene.add(phone);
+
+const frameMat=new THREE.MeshStandardMaterial({color:0x3b3b3e,metalness:1,roughness:0.26});
+const bevel=0.07;
+const bodyGeo=new THREE.ExtrudeGeometry(rrShape(PW-bevel*2,PH-bevel*2,R-bevel),{depth:PD-bevel*2,bevelEnabled:true,bevelSize:bevel,bevelThickness:bevel,bevelSegments:8,curveSegments:48});
+bodyGeo.translate(0,0,-(PD)/2+bevel);
+phone.add(new THREE.Mesh(bodyGeo,frameMat));
+// back glass (frosted)
+const backMat=new THREE.MeshPhysicalMaterial({color:0x232325,metalness:0.2,roughness:0.55,clearcoat:0.4,clearcoatRoughness:0.5});
+const back=new THREE.Mesh(new THREE.ShapeGeometry(rrShape(PW-0.22,PH-0.22,R-0.11),48),backMat);back.position.z=-PD/2-0.002;back.rotation.y=Math.PI;phone.add(back);
+// front bezel (black glass)
+const bez=new THREE.Mesh(new THREE.ShapeGeometry(rrShape(PW-0.2,PH-0.2,R-0.1),48),new THREE.MeshStandardMaterial({color:0x000000,roughness:0.12,metalness:0.1}));bez.position.z=PD/2+0.002;phone.add(bez);
+// screen
+const SWd=6.62,SHt=SWd*956/446,SR=0.86;
+const sg=new THREE.ShapeGeometry(rrShape(SWd,SHt,SR),48);
+{const p=sg.attributes.position,uv=sg.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/SWd+0.5,p.getY(i)/SHt+0.5);}
+const tex=new THREE.Texture();tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
+const scrMat=new THREE.MeshBasicMaterial({map:tex,toneMapped:false});
+const screen=new THREE.Mesh(sg,scrMat);screen.position.z=PD/2+0.006;phone.add(screen);
+// glass sheen over the screen
+const sheen=new THREE.Mesh(sg,new THREE.MeshPhysicalMaterial({transparent:true,opacity:0.07,roughness:0.02,metalness:0,clearcoat:1,color:0xffffff,envMapIntensity:1.6}));sheen.position.z=PD/2+0.012;phone.add(sheen);
+// dynamic island
+const isl=new THREE.Mesh(new THREE.ShapeGeometry(rrShape(1.75,0.5,0.25),32),new THREE.MeshBasicMaterial({color:0x000000}));isl.position.set(0,SHt/2-0.40,PD/2+0.016);phone.add(isl);
+// side buttons
+const btnMat=new THREE.MeshStandardMaterial({color:0x4a4a4d,metalness:1,roughness:0.3});
+function btn(x,y,h,d=0.12){const m=new THREE.Mesh(new THREE.BoxGeometry(d,h,0.5),btnMat);m.position.set(x*(PW/2+d/2-0.03),y,0);phone.add(m)}
+btn(-1,3.9,0.7);btn(-1,2.5,1.15);btn(-1,0.9,1.15);btn(1,2.2,1.9);
+// camera bump + lenses on back
+const bump=new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(3.2,3.2,0.82),{depth:0.14,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.04,bevelSegments:5,curveSegments:32}),
+ new THREE.MeshPhysicalMaterial({color:0x2e2e30,metalness:0.35,roughness:0.35,clearcoat:0.6}));
+bump.position.set(-PW/2+2.05,PH/2-2.05,-PD/2-0.2);bump.rotation.y=Math.PI;
+// mirrored placement: back is facing -z, so x is mirrored visually; keep geometry in group with flipped x
+const cg=new THREE.Group();cg.position.copy(bump.position);cg.rotation.y=Math.PI;
+bump.position.set(0,0,0);bump.rotation.set(0,0,0);bump.position.z=-0.04; cg.add(bump);phone.add(cg);
+function lens(x,y,r){const g=new THREE.Group();g.position.set(x,y,0.13);
+ const rg=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.1,48),new THREE.MeshStandardMaterial({color:0x8d8d92,metalness:1,roughness:0.22}));rg.rotation.x=Math.PI/2;g.add(rg);
+ const gl=new THREE.Mesh(new THREE.CylinderGeometry(r*0.82,r*0.82,0.12,48),new THREE.MeshPhysicalMaterial({color:0x07070b,metalness:0.3,roughness:0.05,clearcoat:1,clearcoatRoughness:0.02}));gl.rotation.x=Math.PI/2;gl.position.z=0.03;g.add(gl);
+ const ir=new THREE.Mesh(new THREE.CylinderGeometry(r*0.42,r*0.42,0.13,32),new THREE.MeshBasicMaterial({color:0x14122a}));ir.rotation.x=Math.PI/2;ir.position.z=0.04;g.add(ir);
+ cg.add(g)}
+lens(-0.78,0.78,0.62);lens(-0.78,-0.78,0.62);lens(0.78,0,0.62);
+{const f=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.08,24),new THREE.MeshStandardMaterial({color:0xe9dfc9,roughness:0.4}));f.rotation.x=Math.PI/2;f.position.set(0.8,1.05,0.13);cg.add(f)}
+
+let lastIdx=-1;
+function loadFrame(i){return new Promise(res=>{const im=new Image();im.onload=()=>{tex.image=im;tex.needsUpdate=true;res()};im.onerror=()=>res();im.src=`screens/f_${String(i).padStart(4,'0')}.jpg`})}
+// ---------- choreography: camera/phone keyframes as superposed springs (explosive, elastic) ----------
+const RIG=[ // t, dist, lookY, yaw, pitch, roll, damp, freq
+ [1.0,32.0,0.0, 0.30,-0.03, 0.00,5.5,10],   // whole phone stays in view until the typing starts (Jayson: zoom only when typing)
+ [2.7,32.0,0.0,-0.38, 0.00, 0.05,4.6,12],
+ [4.0,21.0,-4.0, 0.12, 0.03,-0.02,6.0,11],
+ [6.8,19.5,-4.2,-0.18, 0.02, 0.03,6.0,10],
+ [8.9,20.5,-4.0, 0.22, 0.03,-0.03,6.0,10],
+ [10.8,31.0,0.0, 0.55,-0.05, 0.05,4.4,12],
+ [12.6,27.0,0.0, 0.10, 0.02, 0.00,8.0, 7],
+ [13.6,19.5,-1.2,-0.38, 0.00,-0.05,4.0,13],
+ [15.0,23.0,-0.5, 0.46, 0.00, 0.03,6.0, 9],
+ [16.4,18.0,0.0, 0.00, 0.00, 0.00,6.5,10],
+ [17.95,17.2,0.0, 0.10, 0.00, 0.02,6.0,10],
+ [19.35,17.8,0.0,-0.10, 0.00,-0.02,6.0,10],
+ [20.5,30.0,0.0,-0.65, 0.00, 0.06,4.4,12],
+ [21.5,28.0,0.0,-0.30, 0.00, 0.00,7.0, 8],
+ [23.4,22.0,-1.0, 0.25, 0.00,-0.03,5.5,11],
+ [25.0,33.0,0.0, 0.30, 0.00, 0.02,6.0,10],
+];
+function rig(t){
+ let s={d:34.5,ly:0,yaw:0,pitch:0,roll:0}, p={d:34.5,ly:0,yaw:0,pitch:0,roll:0};
+ for(const [tk,d,ly,yaw,pitch,roll,dm,fr] of RIG){
+  const k=spring(t-tk,dm,fr);
+  s.d+=(d-p.d)*k; s.ly+=(ly-p.ly)*k; s.yaw+=(yaw-p.yaw)*k; s.pitch+=(pitch-p.pitch)*k; s.roll+=(roll-p.roll)*k;
+  p={d,ly,yaw,pitch,roll};
+ }
+ s.d=Math.max(13,s.d); return s;
+}
+const zAt=t=>clamp((34.5-rig(t).d)/(34.5-17.5),-0.2,1.15);
+const IMP=[[3.0,0.10],[10.8,0.16],[13.6,0.34],[21.0,0.14],[23.5,0.08],[25.45,0.22]];
+function shake(t){let x=0,y=0,r=0;for(const [ti,A] of IMP){const u=t-ti;if(u>0&&u<1.2){const e=A*Math.exp(-9*u);x+=e*Math.sin(55*u);y+=e*Math.cos(47*u);r+=e*0.05*Math.sin(41*u)}}return [x,y,r]}
+function flashA(t){let a=0;for(const [ti,A] of ([[13.6,0.40],[25.45,0.22],[10.8,0.14],[21.0,0.14]].concat(window.__KIN?[[0.0,0.30],[11.3,0.22],[12.3,0.22],[20.5,0.22]]:[]))){const u=t-ti;if(u>0)a+=A*Math.exp(-13*u)}return Math.min(0.5,a)}
+
+// ---------- Katana-style kinetic type: full-frame slams, laser streaks, hard cuts ----------
+const KINETIC=new URLSearchParams(location.search).has('kinetic'); window.__KIN=KINETIC;   // optional Katana-style layer (slams, laser, marker); v08 default = off
+const SLAMS=[
+ {t0:0.0,t1:0.85,lines:[['ONE PHOTO.',0]],size:250},
+ {t0:11.3,t1:12.2,lines:[['IN',0],['MOMENTS.',1]],size:250},
+ {t0:12.3,t1:13.55,lines:[['YOUR YARD.',0],['DESIGNED.',1]],size:220},
+ {t0:20.5,t1:21.3,lines:[['LOVE IT?',1]],size:260},
+];
+const slamHost=document.getElementById('slams');
+SLAMS.forEach(sl=>{
+ const el=document.createElement('div');el.className='slam';sl.el=el;sl.chars=[];sl.lnEls=[];
+ let g=0;
+ sl.lines.forEach(([txt,hl],li)=>{
+  const ln=document.createElement('div');ln.className='ln'+(hl?' hlp':'');ln.style.fontSize=sl.size+'px';
+  [...txt].forEach(ch=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch===' '?' ':ch;ln.appendChild(sp);sl.chars.push({sp,g:g++,li})});
+  el.appendChild(ln);sl.lnEls.push(ln)});
+ slamHost.appendChild(el)});
+const hsh=g=>{const x=Math.sin(g*12.9898)*43758.5453;return x-Math.floor(x)};
+function slams(t){
+ for(const sl of SLAMS){
+  const dur=sl.t1-sl.t0,u=t-sl.t0;
+  if(u<0||u>=dur){sl.el.style.display='none';continue}
+  sl.el.style.display='flex';
+  const ex=clamp((u-(dur-0.12))/0.12);
+  sl.el.style.opacity=1-ex; sl.el.style.transform=`scale(${1+0.18*ex})`;
+  sl.chars.forEach(c=>{
+   const cu=u-0.03*c.g-0.05*c.li,k=spring(cu,5.5,14);
+   c.sp.style.opacity=clamp(cu/0.03);
+   c.sp.style.transform=`translateY(${(1-k)*80}px) rotate(${(1-k)*(hsh(c.g)-0.5)*40}deg) scale(${Math.max(0.05,0.15+0.85*k)})`});
+  sl.lnEls.forEach((ln,li)=>{ if(ln.classList.contains('hlp')){const k=spring(u-0.05-0.05*li,5.5,13);ln.style.transform=`rotate(-2deg) scaleX(${Math.max(0.01,k)})`}});
+ }
+}
+const LASERS=[0.0,2.7,10.8,12.25,20.5,25.0];
+function laser(t){
+ const el=document.getElementById('laser');let on=false;
+ for(const ti of LASERS){const u=t-ti;if(u>=0&&u<0.55){const p=u/0.55,x=-2600+4600*ease(p);
+  el.style.transform=`translate(${x}px,${(ti*37)%160-80}px) rotate(-16deg)`;el.style.opacity=Math.sin(Math.PI*p);on=true;break}}
+ if(!on)el.style.opacity=0;
+}
+window.renderAt=async function(t){
+ window.__last=t;
+ const idx=Math.min(899,Math.max(0,Math.round(t*30)));
+ if(idx!==lastIdx){await loadFrame(idx);lastIdx=idx}
+ // camera + phone: spring-driven keyframes (rig), entrance spring, ambient sway, impact shake
+ const R=rig(t), R0=rig(t-0.04), zA=zAt(t), zv=zA-zAt(t-0.05);
+ const sp=spring(t,4.6,9.5), k=clamp(t/0.6);
+ const yaw=(1-sp)*1.15 + R.yaw + Math.sin(t*0.32+0.4)*0.10*k*(1-zA);
+ const pitch=(1-sp)*0.18 + R.pitch + Math.sin(t*0.27)*0.03*k;
+ phone.rotation.set(pitch-0.02,yaw,Math.sin(t*0.21)*0.012*k);
+ phone.position.y=Math.sin(t*0.8)*0.07 - (1-sp)*3.2;
+ const sc=0.72+0.28*sp; phone.scale.set(sc,sc,sc);
+ const [shx,shy,shr]=shake(t);
+ const cx=450+130*clamp(zA,0,1.1);                       // phone drifts right as it nears the viewer
+ cam.setViewOffset(CW,CH,960-cx,0,CW,CH);
+ cam.position.set(shx,0.1+R.ly+shy,R.d); cam.lookAt(0,R.ly,0); cam.rotateZ(R.roll+shr);
+ // everything around reacts to the phone: panel is pushed right, tilts with the yaw, skews with the speed, rows ripple
+ const push=118*clamp(zA,0,1.1);
+ const panelEl=$('panel');
+ panelEl.style.transform=`perspective(1800px) translateX(${push}px) rotateY(${-R.yaw*7}deg) skewX(${-zv*45}deg) scale(${1-0.06*clamp(zA,0,1.1)})`;
+ window.__rx=[0,1,2,3].map(i=>118*(clamp(zAt(t-0.06*(i+1)),0,1.1)-clamp(zA,0,1.1)));
+ // glow follows the phone and breathes with its zoom; motion blur on fast moves; impact flash
+ const gl=$('glow'); gl.style.transform=`translateX(${cx-450}px) scale(${1+0.35*clamp(zA,0,1.1)})`;
+ const speed=Math.abs(R.d-R0.d)*0.8+Math.abs(R.yaw-R0.yaw)*14;
+ renderer.domElement.style.filter=speed>0.35?`blur(${Math.min(5,speed*1.3).toFixed(1)}px)`:'none';
+ $('flash').style.opacity=flashA(t);
+ if(KINETIC){slams(t); laser(t);}
+ renderer.render(scene,cam);
+ panel(t);
+ return true;
+};
+fit();
+window.ready=true;
+// auto-start + auto-loop in real time (a render run opens the page with ?capture and drives renderAt itself)
+if(!location.search.includes('capture')){
+ let t0=performance.now(), busy=false;
+ (function loop(){
+  const t=((performance.now()-t0)/1000)%(DUR+1.0);   // 1 s hold on the end card, then it restarts
+  if(!busy){busy=true; window.renderAt(Math.min(t,DUR-0.001)).finally(()=>{busy=false});}
+  requestAnimationFrame(loop);
+ })();
+}
+window.renderAt(0).then(()=>{});
+</script></body></html>

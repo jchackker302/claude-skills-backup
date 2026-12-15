@@ -1,0 +1,111 @@
+{
+ "library": "C:/Users/MARKETING.USB/Documents/SFX Library",
+ "cues": [
+  {
+   "label": "greeting pop",
+   "sound": "notification/notification_2354.mp3",
+   "align": "peak",
+   "t": 0.2,
+   "gain_db": -9
+  },
+  {
+   "label": "photo sent",
+   "sound": "notification/notification_2356.mp3",
+   "align": "peak",
+   "t": 3.05,
+   "gain_db": -9
+  },
+  {
+   "label": "zoom-in",
+   "sound": "swoosh/swoosh_168.mp3",
+   "align": "peak",
+   "t": 4.13,
+   "gain_db": -10
+  },
+  {
+   "label": "request sent",
+   "sound": "notification/notification_2356.mp3",
+   "align": "peak",
+   "t": 10.8,
+   "gain_db": -9
+  },
+  {
+   "label": "pull-back",
+   "sound": "swoosh/swoosh_166.mp3",
+   "align": "peak",
+   "t": 10.87,
+   "gain_db": -11,
+   "layer_with": "request sent"
+  },
+  {
+   "label": "reveal hit",
+   "sound": "impact/impact_2183.mp3",
+   "align": "start",
+   "t": 13.63,
+   "gain_db": -6
+  },
+  {
+   "label": "pan 1",
+   "sound": "swoosh/swoosh_166.mp3",
+   "align": "peak",
+   "t": 16.7,
+   "gain_db": -15
+  },
+  {
+   "label": "pan 2",
+   "sound": "swoosh/swoosh_166.mp3",
+   "align": "peak",
+   "t": 18.07,
+   "gain_db": -13
+  },
+  {
+   "label": "pan 3",
+   "sound": "swoosh/swoosh_166.mp3",
+   "align": "peak",
+   "t": 19.43,
+   "gain_db": -13
+  },
+  {
+   "label": "spin back",
+   "sound": "swoosh/swoosh_168.mp3",
+   "align": "peak",
+   "t": 20.57,
+   "gain_db": -9
+  },
+  {
+   "label": "tap push",
+   "sound": "swoosh/swoosh_166.mp3",
+   "align": "peak",
+   "t": 23.5,
+   "gain_db": -15
+  },
+  {
+   "label": "I like it sent",
+   "sound": "notification/notification_2356.mp3",
+   "align": "peak",
+   "t": 24.07,
+   "gain_db": -9
+  },
+  {
+   "label": "steps leave",
+   "sound": "swoosh/swoosh_168.mp3",
+   "align": "peak",
+   "t": 25.07,
+   "gain_db": -11
+  },
+  {
+   "label": "end card hit",
+   "sound": "impact/impact_2182.mp3",
+   "align": "start",
+   "t": 25.47,
+   "gain_db": -9
+  },
+  {
+   "label": "QR pop",
+   "sound": "notification/notification_2356.mp3",
+   "align": "peak",
+   "t": 26.5,
+   "gain_db": -13
+  }
+ ]
+}

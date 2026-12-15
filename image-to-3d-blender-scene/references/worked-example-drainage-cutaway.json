@@ -1,0 +1,71 @@
+{
+  "scene_name": "drainage_inspection_chamber_cutaway",
+  "camera": {"angle": "isometric_45", "distance_m": 2.0, "target": [0, 0, 0]},
+  "lighting": "flat_studio",
+  "objects": [
+    {
+      "type": "cutaway_box",
+      "name": "aggregate_base",
+      "dimensions_m": [1.2, 1.2, 0.35],
+      "position_m": [0, 0, -0.175],
+      "cutaway_dimensions_m": [0.65, 0.65, 0.4],
+      "cutaway_position_m": [0.3, -0.3, -0.15],
+      "material_ref": "Ducon_AggregateBase_Tan"
+    },
+    {
+      "type": "slab",
+      "name": "paver_light_travertine",
+      "dimensions_m": [0.55, 0.55, 0.06],
+      "position_m": [-0.28, 0.28, 0.03],
+      "material_ref": "Ducon_Travertine_Light"
+    },
+    {
+      "type": "slab",
+      "name": "paver_dark_grey",
+      "dimensions_m": [0.55, 0.55, 0.06],
+      "position_m": [0.28, -0.28, 0.03],
+      "material_ref": "Ducon_Paver_Grey"
+    },
+    {
+      "type": "cylinder",
+      "name": "soakaway_pipe",
+      "radius_m": 0.08,
+      "height_m": 0.55,
+      "position_m": [0, 0, -0.3],
+      "material_ref": "White_Perforated_PVC"
+    },
+    {
+      "type": "box",
+      "name": "chamber_lid",
+      "dimensions_m": [0.22, 0.22, 0.06],
+      "position_m": [0, 0, 0.03],
+      "material_ref": "Charcoal_Plastic_Matte"
+    },
+    {
+      "type": "scatter_geo",
+      "name": "pipe_backfill_gravel",
+      "bounds_m": [0.28, 0.28, 0.5],
+      "position_m": [0, 0, -0.3],
+      "density_per_m3": 8000,
+      "piece_scale_m": 0.015,
+      "piece_shape": "rock"
+    },
+    {
+      "type": "stacked_wall",
+      "name": "corner_pillar",
+      "dimensions_m": [0.35, 0.35, 0.75],
+      "position_m": [0.55, 0.55, 0.375],
+      "course_height_m": 0.12,
+      "material_ref": "Natural_Stone_Cladding"
+    },
+    {
+      "type": "scatter_geo",
+      "name": "autumn_leaves",
+      "bounds_m": [0.4, 0.4, 0.02],
+      "position_m": [-0.5, 0.5, 0.045],
+      "density_per_m2": 60,
+      "piece_scale_m": 0.03,
+      "piece_shape": "leaf"
+    }
+  ]
+}

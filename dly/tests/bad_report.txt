@@ -1,0 +1,7 @@
+DLY
+GOAL: finish the style rules for Ducon prompts
+THE THING: finish the rules file
+THE THING: also write the gate and update the index
+WHY NECESSARY: it is nicer to have
+DONE: wrote some rules
+PROOF: looks good to me

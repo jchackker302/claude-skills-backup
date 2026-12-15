@@ -1,0 +1,6 @@
+id,date,mistake,rule,gate
+L001,2026-11-02,"Cues copied from marker frames, not real motion frames (landings 12 frames early)","Place every cue on the measured motion frame, never on a marker",G001
+L002,2026-11-02,"Same sound placed as one cue per brick (too many, overlapping)",One cue per 12-frame window for brick groups,G002
+L003,2026-11-02,Selector gave identical scores (ties) for different events,Break ties with material and length fit; report ties,G003
+L004,2026-11-02,"Cue checked on the cluster start only; objects appeared 1 frame later, so the visibility rule dropped real events",Check visibility at frames f..f+3 and place on the first visible frame; never drop an event on one frame check,G004
+L005,2026-11-02,"Gate counted every per-object keyframe as an event, so noise looked like failures","Gate events come from spotting clusters; each cluster needs a decision: cue, no_sound with reason, or OPEN",G005
