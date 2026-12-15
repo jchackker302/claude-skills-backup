@@ -44,5 +44,7 @@ Scan the staged folder for: `sk-proj-[A-Za-z0-9_-]{20,}`, `gho_[A-Za-z0-9]{30,}`
 - Old terminal tabs keep the old PATH. Use a new tab.
 - `gh repo list` returns nothing for an empty account. Check `gh api user --jq .login` before assuming repos are missing.
 - Git prints LF/CRLF warnings on Windows. Harmless.
+- HTTPS push fails with "could not read Username" until `gh auth setup-git` has run once.
 - `Remove-Item` in a non-interactive shell can prompt and fail on empty folders. Add `-Confirm:$false`.
+
 
